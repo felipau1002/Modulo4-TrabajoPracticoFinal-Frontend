@@ -9,7 +9,7 @@ function Perfiles() {
   const [error , setError ] = useState('')
   const { obtenerPerfiles, seleccionarPerfil, perfiles, setPerfiles } = usePerfilesContext()
   const { userToken, setUserToken, setProfileToken } = useAuthContext()
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
 
   const mostrarPerfiles = async () => {

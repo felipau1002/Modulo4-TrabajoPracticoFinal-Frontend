@@ -2,6 +2,9 @@ import { Routes, Route } from "react-router"
 import Registro from "../Components/Pages/Login/Registro.jsx"
 import Login from "../Components/Pages/Login/Login.jsx"
 import Perfiles from "../Components/Pages/Perfiles/Perfiles.jsx"
+import CrearPerfil from "../Components/Pages/Perfiles/CrearPerfil.jsx"
+import PerfilDetalle from "../Components/Pages/Perfiles/PerfilDetalle.jsx"
+import EditarPerfil from "../Components/Pages/Perfiles/EditarPerfil.jsx"
 
 
 
@@ -12,6 +15,9 @@ const AppRouter = () => {
       <Route path='/register' element={<Registro />}/>
       <Route path='/login' element={<Login />} />
       <Route path='/profiles' element={<Perfiles />}/>
+      <Route path='/profiles/create' element={<CrearPerfil />}/>
+      <Route path='/profiles/:id' element={<PerfilDetalle />}/>
+      <Route path='/profiles/:id/edit' element={<EditarPerfil />}/>
     </Routes>
   )
 }
