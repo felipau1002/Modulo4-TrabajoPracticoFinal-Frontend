@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form"
 import { useNavigate } from "react-router"
 import { useState } from "react"
-import { useAuthContext } from "../../../contexts/authContext.jsx"
+import { useAuthContext } from "../../../contexts/AuthContext.jsx"
 
 
 

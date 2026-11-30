@@ -5,6 +5,8 @@ import Perfiles from "../Components/Pages/Perfiles/Perfiles.jsx"
 import CrearPerfil from "../Components/Pages/Perfiles/CrearPerfil.jsx"
 import PerfilDetalle from "../Components/Pages/Perfiles/PerfilDetalle.jsx"
 import EditarPerfil from "../Components/Pages/Perfiles/EditarPerfil.jsx"
+import Videojuegos from "../Components/Pages/Videojuegos/Videojuegos.jsx"
+import VideojuegoDetalle from "../Components/Pages/Videojuegos/VideojuegoDetalle.jsx"
 
 
 
@@ -18,6 +20,8 @@ const AppRouter = () => {
       <Route path='/profiles/create' element={<CrearPerfil />}/>
       <Route path='/profiles/:id' element={<PerfilDetalle />}/>
       <Route path='/profiles/:id/edit' element={<EditarPerfil />}/>
+      <Route path='/games' element={<Videojuegos />}/>
+      <Route path='/games/:id' element={<VideojuegoDetalle />}/>
     </Routes>
   )
 }
