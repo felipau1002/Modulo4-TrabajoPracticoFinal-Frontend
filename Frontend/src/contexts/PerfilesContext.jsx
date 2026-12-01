@@ -1,5 +1,6 @@
-import perfilesFunctions from "../Services/perfilesFunctions.js";
-import { useState, useContext, createContext } from "react";
+import perfilesFunctions from "../Services/perfilesFunctions.js"
+import useLocalStorage from "../Hooks/useLocalStorage.js"
+import { useState, useContext, createContext } from "react"
 
 
 const PerfilesContext = createContext(null)
@@ -11,7 +12,7 @@ export function PerfilesProvider({children}) {
 
   const [perfiles, setPerfiles] = useState([])
   const [rol, setRol] = useState('')
-  const [clasificacionEdad, setClasificacionEdad] = useState('')
+  const [clasificacionEdad, setClasificacionEdad] = useLocalStorage('clasificacionEdad', '')
 
   return (
     <PerfilesContext.Provider value={{...valor, perfiles, setPerfiles, rol, setRol, clasificacionEdad, setClasificacionEdad}}>

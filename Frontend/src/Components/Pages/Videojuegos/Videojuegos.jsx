@@ -37,7 +37,7 @@ const Videojuegos = () => {
     setCargando(true)
     setError(null)
     try {
-      const datos = await obtenerVideojuegos({pagina, fechaLanzamiento, ratingEdad, busqueda})
+      const datos = await obtenerVideojuegos({pagina, fechaLanzamiento, ratingEdad, busqueda, clasificacionEdad})
       setJuegos(datos.videojuegos)
       setTotalPaginas(datos.totalPaginas)
     } catch (error) {
@@ -66,10 +66,10 @@ const Videojuegos = () => {
 
   useEffect(() => {
     if(clasificacionEdad === "infantil") {
-      setRatingEdad("Everyone 10+")
+      setRatingEdad("")
     }
     if(clasificacionEdad === "adolescente") {
-      setRatingEdad("Teen")
+      setRatingEdad("")
     }
   }, [clasificacionEdad])
   
@@ -173,7 +173,7 @@ const Videojuegos = () => {
                   setRatingEdad(e.target.value)
                   setPagina(1)
                 }}>
-                <option value="Teen">Sin filtro</option>
+                <option value="">Sin filtro</option>
                 <option value="Everyone">0+</option>
                 <option value="Everyone 10+">10+</option>
                 <option value="Teen">12+</option>
