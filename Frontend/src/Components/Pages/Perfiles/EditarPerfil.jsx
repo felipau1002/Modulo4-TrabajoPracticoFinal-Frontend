@@ -7,11 +7,13 @@ import { usePerfilesContext } from "../../../contexts/PerfilesContext.jsx";
 const EditarPerfil = () => {
 
   const [cargando, setCargando] = useState(false)
-  const [error , setError ] = useState('')
+  const [error, setError] = useState('')
+
   const { register, handleSubmit, reset, formState: { errors } } = useForm()
   const { obtenerPerfilPorId, editarPerfil } = usePerfilesContext()
-  const navigate = useNavigate()
   const { id } = useParams()
+
+  const navigate = useNavigate()
 
 
   const detallePerfil = async () => {
@@ -46,51 +48,53 @@ const EditarPerfil = () => {
   }
 
   return (
-    <div>
-      <h1>Editar</h1>
+    <main className="page-shell mx-auto max-w-2xl">
+      <p className="page-eyebrow">Configuración de cuenta / Perfil</p>
+      <h1 className="page-heading mb-2">Editar perfil</h1>
+      <p className="page-copy mb-6">Actualizá el nombre o la imagen del jugador.</p>
 
-      {error && <p>{error}</p>}
+      {error && <p className="status-message mb-4 text-app-danger">{error}</p>}
 
       {cargando && (
-        <p>
+        <p className="status-message">
           Guardando perfil...
         </p>
       )}
 
       <button
+        className="button-quiet mb-5"
         onClick={() => navigate('/profiles')}
       >
-        <span>←</span> Volver
+        <span aria-hidden="true">←</span> Volver a perfiles
       </button>      
 
       {!cargando && !error && (
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <div>
-            <label>Nombre</label>
+        <form className="form-panel" onSubmit={handleSubmit(onSubmit)}>
+          <label>Nombre del perfil
             <input
               {...register("nombre", { required: "El nombre es obligatorio", minLength: { value: 3, message: "El nombre debe tener al menos 3 caracteres" }})}
               id="nombre"
-              type="texte"
+              type="text"
             />
-            {errors.nombre && <p>{errors.nombre.message}</p>}
-          </div>
+            {errors.nombre && <p className="field-error">{errors.nombre.message}</p>}
+          </label>
 
-          <div>
-            <label>Avatar <span>(opcional)</span></label>
+          <label>URL del avatar <span className="font-normal text-app-muted">(opcional)</span>
             <input
               {...register("avatar", { pattern: { value: /^https?:\/\/.+\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i, message: 'La URL debe ser una imagen JPG, JPEG, PNG, WEBP o GIF' }})}
               id="avatar"
               type="text"
+              placeholder="https://ejemplo.com/avatar.jpg"
             />
-            {errors.avatar && <p>{errors.avatar.message}</p>}
-          </div>
+            {errors.avatar && <p className="field-error">{errors.avatar.message}</p>}
+          </label>
 
-          <button type="submit" disabled={cargando}>
+          <button className="button-primary justify-self-end" type="submit" disabled={cargando}>
             {cargando ? "Editando..." : "Editar perfil"}
           </button>
         </form>
       )}
-    </div>
+    </main>
   )
 }
 

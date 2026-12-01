@@ -1,10 +1,12 @@
-
+import { useFavoritosContext } from "../../contexts/FavoritosContext.jsx"
 
 const Navbar = ({ busqueda, setBusqueda, setPagina, toggle }) => {
 
+  const { totalFavoritos } = useFavoritosContext()
+
   return (
-    <nav>
-      <h1>GameShelf</h1>
+    <nav className="site-header">
+      <a className="brand-mark" href="/games" aria-label="GameShelf, ir a mi colección">◈ GameShelf</a>
 
       <input
         type="text"
@@ -14,8 +16,14 @@ const Navbar = ({ busqueda, setBusqueda, setPagina, toggle }) => {
           setBusqueda(evento.target.value)
           setPagina(1)      
         }}
-        className="border border-zinc-950 w-3xs"
+        aria-label="Buscar juegos"
+        className="toolbar-input max-w-xs"
       />
+
+        <button className="button-secondary" onClick={toggle}>
+          <span aria-hidden="true" className="text-app-tertiary">♡</span>
+          Favoritos <span className="rounded-full bg-app-primary px-2 py-0.5 text-xs text-app-bg">{totalFavoritos}</span>
+        </button>
     </nav>
   )
 }

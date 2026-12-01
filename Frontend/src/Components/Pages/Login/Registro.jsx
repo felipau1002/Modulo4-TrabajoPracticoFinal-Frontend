@@ -21,7 +21,7 @@ const Registro = () => {
       const respuesta = await registrarse(data)
       setUserToken(respuesta.token)
       navigate('/profiles')
-    } catch (error) {
+    } catch {
       setError('Error al registrar usuario')
     } finally {
       setCargando(false)
@@ -31,56 +31,59 @@ const Registro = () => {
 
 
   return (
-    <div>
-      <h1>Registrarse</h1>
+    <main className="page-shell flex items-center justify-center">
+      <section className="surface-card w-full max-w-md p-6 sm:p-8">
+      <p className="page-eyebrow">GameShelf · Nueva cuenta</p>
+      <h1 className="page-heading mb-6">Crear cuenta</h1>
             
-      {error && <p>{error}</p>}
+      {error && <p className="status-message mb-4 text-app-danger">{error}</p>}
 
       {!cargando && !error && ( 
         <div>
-          <form onSubmit={handleSubmit(onSubmit)}>
-            <div>
-              <label>Nombre</label>
+          <form className="form-panel" onSubmit={handleSubmit(onSubmit)}>
+            <label>Nombre
               <input
                 {...register('nombre', { required: 'El nombre es obligatorio', minLength: { value: 3, message: "El nombre debe tener al menos 3 caracteres" }})}
                 id="nombre"
-                type="texte"
+                type="text"
+                placeholder="Tu nombre"
               />
-              {errors.nombre && <p>{errors.nombre.message}</p>}
-            </div>
+              {errors.nombre && <p className="field-error">{errors.nombre.message}</p>}
+            </label>
 
-            <div>
-              <label>Email</label>
+            <label>Email
               <input
                 {...register('email', { required: 'El email es obligatorio', pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Ingresá un email válido' }})}
                 id="email"
                 type="email"
+                placeholder="tu@email.com"
               />
-              {errors.email && <p>{errors.email.message}</p>}
-            </div>
+              {errors.email && <p className="field-error">{errors.email.message}</p>}
+            </label>
 
-            <div>
-              <label>Contraseña</label>
+            <label>Contraseña
               <input
                 {...register('contraseña', { required: 'La contraseña es obligatoria', minLength: { value: 5, message: "La contraseña debe tener al menos 5 caracteres" }})}
                 id="contraseña"
-                type="text"
+                type="password"
+                placeholder="Al menos 5 caracteres"
               />
-              {errors.contraseña && <p>{errors.contraseña.message}</p>}
-            </div>
+              {errors.contraseña && <p className="field-error">{errors.contraseña.message}</p>}
+            </label>
 
-            <button type="submit" disabled={cargando}>
+            <button className="button-primary w-full" type="submit" disabled={cargando}>
               {cargando ? "Ingresando..." : "Registrarse"}
             </button>
           </form>
 
-          <p>
-            Ya tenes un usuario?
-            <button onClick={() => navigate('/login')}>Iniciar sesion</button>
+          <p className="mt-5 text-center text-app-muted">
+            ¿Ya tenés un usuario?{" "}
+            <button className="font-semibold text-app-secondary" onClick={() => navigate('/login')}>Iniciar sesión</button>
           </p>
         </div>
       )}             
-    </div>
+      </section>
+    </main>
   )
 }
 

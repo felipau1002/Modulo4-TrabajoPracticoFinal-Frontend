@@ -5,7 +5,7 @@ const SeccionTarjetas = ({juegos}) => {
 
   return (
     <>
-      <div>
+      <div className="game-grid">
         {juegos.map((juego) => (
           <VideojuegosTarjeta 
             key={juego._id}

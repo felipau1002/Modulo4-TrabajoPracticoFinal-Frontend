@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router"
+import Inicio from "../Components/Pages/Inicio/Inicio.jsx"
 import Registro from "../Components/Pages/Login/Registro.jsx"
 import Login from "../Components/Pages/Login/Login.jsx"
 import Perfiles from "../Components/Pages/Perfiles/Perfiles.jsx"
@@ -12,10 +13,10 @@ import EditarVideojuego from "../Components/Pages/Videojuegos/EditarVideojuego.j
 
 
 
-
 const AppRouter = () => {
   return (
     <Routes>
+      <Route path='/' element={<Inicio />}/>
       <Route path='/register' element={<Registro />}/>
       <Route path='/login' element={<Login />} />
       <Route path='/profiles' element={<Perfiles />}/>

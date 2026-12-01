@@ -11,8 +11,10 @@ const PerfilDetalle = () => {
   const [error , setError ] = useState('')
   const [deleting, setDeleting] = useState(false)
   const [isDeleting, setIsDeleting] = useState(false)
+
   const { obtenerPerfilPorId, eliminarPerfil } = usePerfilesContext()
   const { id } = useParams()
+  
   const navigate = useNavigate()
 
 
@@ -47,41 +49,62 @@ const PerfilDetalle = () => {
   }
 
   return (
-    <main>
+    <main className="page-shell">
       {cargando && (
-        <p>
+        <p className="status-message">
           Cargando perfil...
         </p>
       )}
       {error && (
-        <p>
+        <p className="status-message text-app-danger">
           {error}
         </p>
       )}
       {!cargando && !error && perfil && (
         <>
           <button
+            className="button-quiet mb-6"
             onClick={() => navigate("/profiles")}
           >
-            <span>←</span> Volver
+            <span aria-hidden="true">←</span> Volver a perfiles
           </button>
-          <section>
-            <div>
-              <img src={perfil.avatar} alt={perfil.nombre} loading="lazy" className="w-40" />
+          <section className="surface-card flex flex-col items-center gap-8 p-6 sm:flex-row sm:p-10">
+            <div className="shrink-0">
+              <span className="profile-avatar-frame">
+                <span className="profile-avatar-clip">
+                  {perfil.avatar ? (
+                    <div>
+                      <img
+                        src={perfil.avatar}
+                        alt={perfil.nombre}
+                        loading="lazy"
+                        className="profile-avatar-image"
+                      />
+                    </div>
+                  ) : (
+                    <span className="profile-avatar-alt" role="img" aria-label={perfil.nombre}>
+                      {perfil.nombre}
+                    </span>
+                  )}
+                </span>
+              </span>
             </div>
-            <div>
-              <p>DETALLE DE PERFIL</p>
-              <h1>
+            <div className="flex-1 text-center sm:text-left">
+              <p className="page-eyebrow">Colección personal · Perfil</p>
+              <h1 className="page-heading">
                 {perfil.nombre}
               </h1>
+              <p className="page-copy mt-3">Tu espacio de juego está listo para organizarse. Administrá el perfil o volvé a tu colección.</p>
               
-              <div>
+              <div className="mt-6 flex flex-wrap justify-center gap-3 sm:justify-start">
                 <button
+                  className="button-primary"
                   onClick={() => navigate(`/profiles/${perfil._id}/edit`)}
                 >
                   Editar perfil
                 </button>
                 <button
+                  className="button-danger"
                   onClick={() => setDeleting(true)}
                 >
                   Eliminar
@@ -90,21 +113,23 @@ const PerfilDetalle = () => {
             </div>
           </section>
           {deleting && (
-            <div>
-              <section>
-                <p>CONFIRMAR ACCIÓN</p>
-                <h2>¿Eliminar este perfil?</h2>
-                <p>
+            <div className="modal-backdrop" role="presentation">
+              <section className="modal-card" role="dialog" aria-modal="true" aria-labelledby="delete-profile-title">
+                <p className="page-eyebrow">Confirmar acción</p>
+                <h2 className="text-xl font-bold" id="delete-profile-title">¿Eliminar este perfil?</h2>
+                <p className="muted-copy mt-3">
                   “{perfil.nombre}” se quitará de tu colección. Esta acción no se puede deshacer.
                 </p>
-                <div>
+                <div className="mt-6 flex justify-end gap-3">
                   <button
+                    className="button-secondary"
                     onClick={() => setDeleting(false)}
                     disabled={isDeleting}
                   >
                     Cancelar
                   </button>
                   <button
+                    className="button-danger"
                     onClick={handleEliminar}
                     disabled={isDeleting}
                   >

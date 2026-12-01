@@ -5,6 +5,8 @@ import { BrowserRouter } from 'react-router'
 import { AuthProvider } from './contexts/AuthContext.jsx'
 import { PerfilesProvider } from './contexts/PerfilesContext.jsx'
 import { VideojuegosProvider } from './contexts/VideojuegosContext.jsx'
+import { FavoritosProvider } from './contexts/FavoritosContext.jsx'
+import { ThemeProvider } from './contexts/ThemeContext.jsx'
 
 
 createRoot(document.getElementById('root')).render(
@@ -12,7 +14,11 @@ createRoot(document.getElementById('root')).render(
     <AuthProvider>
       <PerfilesProvider>
         <VideojuegosProvider>
-          <App />
+          <FavoritosProvider>
+            <ThemeProvider>
+              <App />
+            </ThemeProvider>
+          </FavoritosProvider>
         </VideojuegosProvider>
       </PerfilesProvider>
     </AuthProvider>

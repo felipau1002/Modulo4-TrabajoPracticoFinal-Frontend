@@ -16,6 +16,16 @@ function useLocalStorage(clave, valorInicial) {
 
 
   useEffect(() => {
+    try {
+      const guardado = localStorage.getItem(clave)
+      setValor(guardado ? JSON.parse(guardado) : valorInicial)
+    } catch (error) {
+      setValor(valorInicial)
+    }
+  }, [clave])
+
+
+  useEffect(() => {
     localStorage.setItem(clave, JSON.stringify(valor))
   }, [clave, valor])
 

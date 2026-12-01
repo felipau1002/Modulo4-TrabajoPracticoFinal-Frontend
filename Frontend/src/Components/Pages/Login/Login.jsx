@@ -29,47 +29,52 @@ const Login = () => {
 
 
   return (
-    <div>
-      <h1>Iniciar sesión</h1>      
+    <main className="page-shell flex items-center justify-center">
+      <section className="surface-card w-full max-w-md p-6 sm:p-8">
+      <p className="page-eyebrow">GameShelf · Tu espacio de juego</p>
+      <h1 className="page-heading mb-6">Iniciar sesión</h1>
 
-      {error && <p>{error}</p>}
+      {error && <p className="status-message mb-4 text-app-danger">{error}</p>}
 
       {!cargando && ( 
         <div>
-          <form onSubmit={handleSubmit(onSubmit)}>
-            <div>
-              <label>Email</label>
+          <form className="form-panel" onSubmit={handleSubmit(onSubmit)}>
+            <label>
+              Email
               <input
                 {...register('email')}
                 id="email"
                 type="email"
+                placeholder="tu@email.com"
               />
-              {errors.email && <p>{errors.email.message}</p>}
-            </div>
+              {errors.email && <p className="field-error">{errors.email.message}</p>}
+            </label>
 
-            <div>
-              <label>Contraseña</label>
+            <label>
+              Contraseña
               <input
                 {...register('contraseña')}
                 id="contraseña"
-                type="text"
+                type="password"
+                placeholder="Tu contraseña"
               />
-              {errors.contraseña && <p>{errors.contraseña.message}</p>}
-            </div>
+              {errors.contraseña && <p className="field-error">{errors.contraseña.message}</p>}
+            </label>
 
-            <button type="submit" disabled={cargando}>
+            <button className="button-primary w-full" type="submit" disabled={cargando}>
               {cargando ? "Ingresando..." : "Iniciar sesión"}
             </button>
           </form>
 
 
-          <p>
-            Todavia no te registraste?
-            <button onClick={() => navigate('/register')}>Registrarse</button>
+          <p className="mt-5 text-center text-app-muted">
+            ¿Todavía no te registraste?{" "}
+            <button className="font-semibold text-app-secondary" onClick={() => navigate('/register')}>Registrarse</button>
           </p>
         </div>
       )}
-    </div>
+      </section>
+    </main>
   )
 }
 

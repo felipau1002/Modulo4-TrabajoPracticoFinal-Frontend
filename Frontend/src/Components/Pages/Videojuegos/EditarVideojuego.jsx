@@ -48,37 +48,40 @@ const EditarVideojuego = () => {
   }
 
   return (
-    <div>
-      <h1>Editar juego</h1>
+    <main className="page-shell mx-auto max-w-3xl">
+      <p className="page-eyebrow">Biblioteca / Editar registro</p>
+      <h1 className="page-heading mb-2">Editar juego</h1>
+      <p className="page-copy mb-6">Actualizá la información del título en el catálogo.</p>
 
-      {error && <p>{error}</p>}
+      {error && <p className="status-message mb-4 text-app-danger">{error}</p>}
 
       {cargando && (
-        <p>
+        <p className="status-message">
           Guardando juego...
         </p>
       )}
 
       <button
+        className="button-quiet mb-5"
         onClick={() => navigate("/games")}
       >
-        <span>←</span> Volver
+        <span aria-hidden="true">←</span> Volver a mi colección
       </button>      
 
       {!cargando && !error && (
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form className="form-panel" onSubmit={handleSubmit(onSubmit)}>
           <div>
-            <label>Nombre</label>
+            <label htmlFor="nombre">Nombre del videojuego</label>
             <input
               {...register("nombre", { required: "El nombre es obligatorio", minLength: { value: 3, message: "El nombre debe tener al menos 3 caracteres" }, maxLength: { value: 90, message: "El nombre no debe tener mas de 90 caracteres"}})}
               id="nombre"
               type="text"
             />
-            {errors.nombre && <p>{errors.nombre.message}</p>}
+            {errors.nombre && <p className="field-error">{errors.nombre.message}</p>}
           </div>
 
           <div>
-            <label>Generos</label>
+            <label htmlFor="generos">Géneros <span className="font-normal text-app-muted">(el primero es obligatorio)</span></label>
             <input
               {...register("generos.0", { required: "Al menos un genero es obligatorio" })}
               id="generos"
@@ -109,11 +112,11 @@ const EditarVideojuego = () => {
               id="generos"
               type="text"
             />
-            {errors.generos && <p>{errors.generos.message}</p>}
+            {errors.generos && <p className="field-error">{errors.generos.message}</p>}
           </div>
 
           <div>
-            <label>Plataformas</label>
+            <label htmlFor="plataformas">Plataformas <span className="font-normal text-app-muted">(la primera es obligatoria)</span></label>
             <input
               {...register("plataformas.0", { required: "Al menos una plataforma es obligatoria" })}
               id="plataformas"
@@ -156,21 +159,21 @@ const EditarVideojuego = () => {
               id="plataformas"
               type="text"
             />
-            {errors.plataformas && <p>{errors.plataformas.message}</p>}
+            {errors.plataformas && <p className="field-error">{errors.plataformas.message}</p>}
           </div>
 
           <div>
-            <label>Fecha de lanzamiento</label>
+            <label htmlFor="fechaLanzamiento">Fecha de lanzamiento</label>
             <input
               {...register("fechaLanzamiento", { required: "La fecha de lanzamiento es obligatoria" })}
               id="fechaLanzamiento"
               type="date"
             />
-            {errors.fechaLanzamiento && <p>{errors.fechaLanzamiento.message}</p>}
+            {errors.fechaLanzamiento && <p className="field-error">{errors.fechaLanzamiento.message}</p>}
           </div>
 
           <div>
-            <label>Rating de edad</label>
+            <label htmlFor="ratingEdad">Clasificación por edad</label>
             <select
               {...register("ratingEdad", { required: "El rating es obligatorio" })}
               id="ratingEdad"
@@ -184,35 +187,35 @@ const EditarVideojuego = () => {
               <option value="Clasificacion pendiente">Sin clasificacion</option>
             </select>
 
-            {errors.ratingEdad && <p>{errors.ratingEdad.message}</p>}
+            {errors.ratingEdad && <p className="field-error">{errors.ratingEdad.message}</p>}
           </div>
 
           <div>
-            <label>Descripcion</label>
+            <label htmlFor="descripcion">Descripción</label>
             <textarea
               {...register("descripcion", { required: "La descripcion es obligatoria", minLength: { value: 20, message: "La descripcion debe tener entre 20 y 3000 caracteres" }, maxLength: { value: 3000, message: "La descripcion debe tener entre 20 y 3000 caracteres" }})}
               id="descripcion"
             />
-            {errors.descripcion && <p>{errors.descripcion.message}</p>}
+            {errors.descripcion && <p className="field-error">{errors.descripcion.message}</p>}
           </div>
 
           <div>
-            <label>Imagen</label>
+            <label htmlFor="imagen">URL de la portada</label>
             <input
               {...register("imagen", { pattern: { value: /^https?:\/\/.+\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i, message: 'La URL debe ser una imagen JPG, JPEG, PNG, WEBP o GIF' }})}
               id="imagen"
               type="url"
               placeholder="https://..."
             />
-            {errors.imagen && <p>{errors.imagen.message}</p>}
+            {errors.imagen && <p className="field-error">{errors.imagen.message}</p>}
           </div>
 
-          <button type="submit" disabled={cargando}>
+          <button className="button-primary justify-self-end" type="submit" disabled={cargando}>
             {cargando ? "Guardando..." : "Guardar juego"}
           </button>
         </form>
       )}
-    </div>
+    </main>
   )
 }
 

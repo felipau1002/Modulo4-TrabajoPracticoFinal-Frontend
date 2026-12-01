@@ -12,9 +12,10 @@ export function AuthProvider({children}) {
 
   const [userToken, setUserToken] = useLocalStorage('user:token', null)
   const [profileToken, setProfileToken] = useLocalStorage('profile:token', null)
+  const [perfilId, setPerfilId] = useLocalStorage('perfil:id', null)
 
   return (
-    <AuthContext.Provider value={{...valor, userToken, setUserToken, profileToken, setProfileToken}}>
+    <AuthContext.Provider value={{...valor, userToken, setUserToken, profileToken, setProfileToken, perfilId, setPerfilId}}>
       {children}
     </AuthContext.Provider>
   )

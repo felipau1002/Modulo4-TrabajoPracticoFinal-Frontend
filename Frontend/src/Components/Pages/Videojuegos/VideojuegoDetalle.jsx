@@ -53,46 +53,57 @@ const VideojuegoDetalle = () => {
 
 
   return (
-    <main>
+    <main className="pb-12">
       {cargando && (
-        <p>
+        <p className="page-shell status-message">
           Cargando juego...
         </p>
       )}
       {error && (
-        <p>
+        <p className="page-shell status-message text-app-danger">
           {error}
         </p>
       )}
       {!cargando && !error && juego && (
         <>
-          <button
-            onClick={() => navigate("/games")}
-          >
-            <span>←</span> Volver
-          </button>
-          <section>
-            <div>
-              <img src={juego.imagen} alt={juego.nombre} loading="lazy" className="w-3xl" />
+          <section className="game-detail-hero">
+            <img
+              src={juego.imagen}
+              alt={juego.nombre}
+              fetchPriority="high"
+              className="game-detail-hero-image"
+            />
+            <div className="game-detail-hero-gradient" aria-hidden="true" />
+            <div className="absolute inset-x-0 top-5 z-10 mx-auto w-full max-w-280 px-5">
+              <button
+                className="button-secondary"
+                onClick={() => navigate("/games")}
+              >
+                <span aria-hidden="true">←</span> Volver a mi colección
+              </button>
             </div>
-            <div>
-              <p>DETALLE DE JUEGO</p>
+          </section>
+          <section className="relative z-10 mx-auto -mt-14 w-full max-w-280 px-5">
+            <div className="surface-card p-6 sm:p-8">
+              <p className="page-eyebrow">Detalle de juego</p>
 
               {guardado ? (
                 <button 
+                className="button-quiet button-remove-favorite float-right"
                 type="button" 
-                onClick={() => {quitarDeFavoritos(juego._id)}}>- <span>Favoritos</span></button>
+                onClick={() => {quitarDeFavoritos(juego._id)}}>♥ <span>Quitar de favoritos</span></button>
               ):(
                 <button 
+                className="button-primary float-right"
                 type="button"  
-                onClick={() => {agregarAFavoritos(juego)}}>+ <span>Favoritos</span></button>
+                onClick={() => {agregarAFavoritos(juego)}}>♡ <span>Agregar a favoritos</span></button>
               )}
 
-              <h1>
+              <h1 className="page-heading mt-3">
                 {juego.nombre} 
               </h1>
 
-              <p className="flex justify-end">
+              <p className="mt-4 text-sm text-app-secondary">
                 {new Date(juego.fechaLanzamiento).toLocaleString('en-US', {
                   month: 'short',
                   day: 'numeric',
@@ -100,7 +111,7 @@ const VideojuegoDetalle = () => {
                 })}
               </p>
 
-              <p>{juego.ratingEdad === "Everyone" 
+              <p className="mt-3 inline-flex rounded-full bg-app-raised px-3 py-1 text-xs text-app-muted">{juego.ratingEdad === "Everyone" 
                 ? "Apto para todo público"
                 : juego.ratingEdad === "Everyone 10+"
                 ? "Todos +10"
@@ -113,34 +124,35 @@ const VideojuegoDetalle = () => {
                 : "Clasificación pendiente" }
               </p>
 
-              <p>
+              <p className="page-copy mt-5">
                 {juego.descripcion}
               </p>
               
-
-              <ul>
-                <p>Generos:</p>
-                {juego.generos.map((genero) => (
-                  <li key={genero}>{genero}</li>
-                ))}
+              <ul className="mt-6">
+                <p className="mb-2 text-sm font-semibold">Géneros</p>
+                <div className="flex flex-wrap gap-2">{juego.generos.map((genero) => (
+                  <li className="list-none rounded-full border border-app-border px-3 py-1 text-xs text-app-muted" key={genero}>{genero}</li>
+                ))}</div>
               </ul>
 
-              <ul>
-                <p>Plataformas:</p>
-                {juego.plataformas.map((plataforma) => (
-                  <li key={plataforma}>{plataforma}</li>
-                ))}
+              <ul className="mt-5">
+                <p className="mb-2 text-sm font-semibold">Plataformas</p>
+                <div className="flex flex-wrap gap-2">{juego.plataformas.map((plataforma) => (
+                  <li className="list-none rounded-full bg-app-raised px-3 py-1 text-xs text-app-muted" key={plataforma}>{plataforma}</li>
+                ))}</div>
               </ul>
 
               
               {rol === 'admin' && (
-                <div>
+                <div className="mt-8 flex flex-wrap gap-3 border-t border-app-border pt-5">
                   <button
+                    className="button-primary"
                     onClick={() => navigate(`/games/${juego._id}/edit`)}
                   >
                     Editar juego
                   </button>
                   <button
+                    className="button-danger"
                     onClick={() => setDeleting(true)}
                   >
                     Eliminar juego
@@ -151,21 +163,23 @@ const VideojuegoDetalle = () => {
           </section>
 
           {deleting && (
-            <div>
-              <section>
-                <p>CONFIRMAR ACCIÓN</p>
-                <h2>¿Eliminar este juego?</h2>
-                <p>
+            <div className="modal-backdrop" role="presentation">
+              <section className="modal-card" role="dialog" aria-modal="true" aria-labelledby="delete-game-title">
+                <p className="page-eyebrow">Confirmar acción</p>
+                <h2 className="text-xl font-bold" id="delete-game-title">¿Eliminar este juego?</h2>
+                <p className="muted-copy mt-3">
                   “{juego.nombre}” se quitará de la colección. Esta acción no se puede deshacer.
                 </p>
-                <div>
+                <div className="mt-6 flex justify-end gap-3">
                   <button
+                    className="button-secondary"
                     onClick={() => setDeleting(false)}
                     disabled={isDeleting}
                   >
                     Cancelar
                   </button>
                   <button
+                    className="button-danger"
                     onClick={handleEliminar}
                     disabled={isDeleting}
                   >

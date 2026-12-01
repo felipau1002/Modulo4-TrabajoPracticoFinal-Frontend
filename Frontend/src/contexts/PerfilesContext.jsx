@@ -10,9 +10,11 @@ export function PerfilesProvider({children}) {
   const valor = perfilesFunctions()
 
   const [perfiles, setPerfiles] = useState([])
+  const [rol, setRol] = useState('')
+  const [clasificacionEdad, setClasificacionEdad] = useState('')
 
   return (
-    <PerfilesContext.Provider value={{...valor, perfiles, setPerfiles}}>
+    <PerfilesContext.Provider value={{...valor, perfiles, setPerfiles, rol, setRol, clasificacionEdad, setClasificacionEdad}}>
       {children}
     </PerfilesContext.Provider>
   )
