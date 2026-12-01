@@ -1,4 +1,4 @@
-import AppRouter from "./Routes/appRouter"
+import AppRouter from "./Routes/AppRouter"
 import Footer from "./Components/Layout/Footer.jsx"
 
 function App() {
